@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<meta http-equiv="refresh" content="30">
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h3 class="mb-2">
+            <i class="fas fa-list-ol"></i> Live Queue Status
+        </h3>
+        <small class="text-muted">Real-time queue display (Auto-refreshes every 30 seconds)</small>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form method="get" class="d-flex gap-2">
+            <div class="flex-grow-1">
+                <select name="slot" class="form-select" required>
+                    <option value="">-- All Time Slots --</option>
+                    <option value="9:00 AM - 10:00 AM" {% if slot == '9:00 AM - 10:00 AM' %}selected{% endif %}>9:00 AM - 10:00 AM</option>
+                    <option value="10:00 AM - 11:00 AM" {% if slot == '10:00 AM - 11:00 AM' %}selected{% endif %}>10:00 AM - 11:00 AM</option>
+                    <option value="11:00 AM - 12:00 PM" {% if slot == '11:00 AM - 12:00 PM' %}selected{% endif %}>11:00 AM - 12:00 PM</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search"></i> Filter
+            </button>
+            <button type="reset" class="btn btn-outline-secondary" onclick="location.href='{% url 'live_queue' %}'">
+                <i class="fas fa-times"></i> Clear
+            </button>
+        </form>
+    </div>
+</div>
+
+{% if queue %}
+    <div data-queue-container>
+        {% for q in queue %}
+            <div class="queue-item">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="queue-number">{{ q.queue_number }}</span>
+                        <div>
+                            <h6 class="mb-1">
+                                <i class="fas fa-user"></i> {{ q.user.username }}
+                            </h6>
+                            <small class="text-muted">
+                                {{ q.time_slot }} • {{ q.date|date:"M d, Y" }}
+                            </small>
+                        </div>
+                    </div>
+                    <span class="badge 
+                        {% if q.status == 'Pending' %}bg-warning
+                        {% elif q.status == 'Approved' %}bg-info
+                        {% else %}bg-success{% endif %}">
+                        {{ q.status }}
+                    </span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info" role="alert">
+        <i class="fas fa-info-circle"></i>
+        {% if slot %}
+            No appointments found for the selected time slot.
+        {% else %}
+            No appointments in the queue.
+        {% endif %}
+    </div>
+{% endif %}
+
+<div class="mt-4 pt-3 border-top">
+    <button class="btn btn-outline-primary btn-sm" onclick="location.reload()">
+        <i class="fas fa-sync-alt"></i> Refresh Now
+    </button>
+    <small class="text-muted ms-2">Last updated: <span id="update-time">just now</span></small>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/live_queue.css' %}">
+
+<script>
+    // Update the "last updated" time
+    document.getElementById('update-time').textContent = new Date().toLocaleTimeString();
+</script>
+
+{% endblock %}
+        <td>{{ q.status }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4" class="text-center">No Appointments</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p class="text-muted">Auto refresh every 10 seconds</p>
+
+{% endblock %}

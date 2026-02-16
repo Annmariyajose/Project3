@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="login-box">
+    <h3>🩺 Doctor Login</h3>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input type="text"
+               name="username"
+               placeholder="Doctor Username"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Password"
+               required>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<link rel="stylesheet" href="{% static 'doctor_login.css' %}">
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="doctor-container">
+
+    <h3>🩺 Doctor Approval Panel</h3>
+    <p class="text-muted">Pending appointment requests</p>
+
+    <!-- ✅ Doctor Leave Section -->
+    <div class="leave-section">
+        <h4>📅 Doctor Unavailable / Leave Days</h4>
+
+        <form method="post" action="{% url 'add_doctor_leave' %}" class="leave-form">
+            {% csrf_token %}
+            <input type="date" name="leave_date" required>
+            <button type="submit" class="btn btn-leave">Add Leave</button>
+        </form>
+
+        {% if leaves %}
+            <ul class="leave-list">
+                {% for leave in leaves %}
+                    <li>{{ leave.date }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted">No leave days marked</p>
+        {% endif %}
+    </div>
+
+    <!-- ✅ Appointment Approval Table -->
+    {% if appointments %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Queue</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a.user.username }}</td>
+                <td>{{ a.date }}</td>
+                <td>{{ a.time_slot }}</td>
+                <td>{{ a.queue_number }}</td>
+                <td>
+                    <a href="{% url 'approve_appointment' a.id %}" class="btn btn-approve">
+                        Approve
+                    </a>
+
+                    <a href="{% url 'reject_appointment' a.id %}"
+                       class="btn btn-reject"
+                       onclick="return confirm('Reject this appointment?');">
+                        Reject
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty-box">✅ No pending appointments</div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

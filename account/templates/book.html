@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="booking-container">
+    <h3>📅 Book Appointment</h3>
+
+    <form method="post" class="booking-form">
+        {% csrf_token %}
+
+        <!-- DOCTOR SELECTION -->
+        <div class="form-group">
+            <label>Select Doctor</label>
+            <select name="doctor_id" class="form-control" required>
+                <option value="">-- Select Doctor --</option>
+                {% for doctor in doctors %}
+                    <option value="{{ doctor.id }}">Dr. {{ doctor.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- DATE PICKER -->
+        <div class="form-group">
+            <label>Select Date</label>
+            <input type="date"
+                   name="appointment_date"
+                   min="{{ today }}"
+                   class="form-control"
+                   required>
+        </div>
+
+        <!-- TIME SLOT -->
+        <div class="form-group">
+            <label>Select Time Slot</label>
+            <select name="time" class="form-control" required>
+                <option value="">-- Select Slot --</option>
+                <option value="09:00 AM - 10:00 AM">09:00 AM - 10:00 AM</option>
+                <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                <option value="03:00 PM - 04:00 PM">03:00 PM - 04:00 PM</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-book">
+            ✅ Confirm Appointment
+        </button>
+    </form>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/book.css' %}">
+{% endblock %}

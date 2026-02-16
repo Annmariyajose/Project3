@@ -1,0 +1,236 @@
+/* Admin Dashboard Layout Styles */
+
+/* Background Gradient */
+html, body {
+    height: 100%;
+    background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 25%, #1d4a37 50%, #245a47 75%, #1c3a2f 100%);
+    background-attachment: fixed;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Dashboard Navbar */
+.navbar {
+    background: linear-gradient(90deg, #343a40 0%, #23272b 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-right: 2rem;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    margin-bottom: 2rem;
+}
+
+/* Statistics Cards */
+.card {
+    border: none;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.card.border-primary {
+    border-left: 4px solid #007bff !important;
+}
+
+.card.border-warning {
+    border-left: 4px solid #ffc107 !important;
+}
+
+.card.border-info {
+    border-left: 4px solid #17a2b8 !important;
+}
+
+.card.border-success {
+    border-left: 4px solid #28a745 !important;
+}
+
+.card-title {
+    color: #666;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.card-body h4 {
+    margin: 0;
+}
+
+/* Table Styling */
+.table {
+    border-collapse: collapse;
+    margin-bottom: 0;
+}
+
+.table thead {
+    background-color: #212529;
+    color: white;
+}
+
+.table thead th {
+    border: none;
+    padding: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.table tbody td {
+    padding: 1rem;
+    border-color: #dee2e6;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #fafbfc;
+}
+
+/* Queue Number Badge */
+.queue-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Status Badges */
+.badge {
+    padding: 0.5rem 0.75rem;
+    font-weight: 500;
+    border-radius: 0.25rem;
+}
+
+.badge-warning {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.badge-info {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.badge-success {
+    background-color: #28a745;
+    color: white;
+}
+
+/* Action Buttons */
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.btn-success, .btn-dark {
+    transition: all 0.2s ease;
+}
+
+.btn-success:hover, .btn-dark:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Utility Section */
+.utility-section {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    padding: 1rem 0;
+}
+
+.utility-section .btn {
+    transition: all 0.2s ease;
+}
+
+.utility-section .btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+    background-color: #212529;
+    color: white;
+    margin-top: auto;
+    border-top: 1px solid #dee2e6;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    opacity: 0.3;
+}
+
+.empty-state p {
+    color: #666;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+
+    .queue-number {
+        width: 35px;
+        height: 35px;
+        font-size: 0.85rem;
+    }
+
+    .utility-section {
+        flex-wrap: wrap;
+    }
+
+    .utility-section .btn {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .table thead {
+        font-size: 0.85rem;
+    }
+}

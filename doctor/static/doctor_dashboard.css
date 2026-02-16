@@ -1,0 +1,114 @@
+.doctor-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.doctor-container h3 {
+    color: #198754;
+    margin-bottom: 5px;
+}
+
+.table {
+    margin-top: 20px;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th {
+    background: #198754;
+    color: white;
+    padding: 10px;
+}
+
+.table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.btn {
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.btn-approve {
+    background: #198754;
+    color: white;
+}
+
+.btn-approve:hover {
+    background: #146c43;
+}
+
+.btn-reject {
+    background: #dc3545;
+    color: white;
+    margin-left: 5px;
+}
+
+.btn-reject:hover {
+    background: #bb2d3b;
+}
+
+.empty-box {
+    margin-top: 30px;
+    padding: 20px;
+    text-align: center;
+    background: #e9f7ef;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.leave-section {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.leave-section h4 {
+    margin-bottom: 15px;
+    color: #dc3545;
+}
+
+.leave-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.leave-form input {
+    padding: 6px;
+}
+
+.btn-leave {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-leave:hover {
+    background: #bb2d3b;
+}
+
+.leave-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.leave-list li {
+    background: #ffe5e5;
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+    font-weight: 600;
+}

@@ -1,0 +1,63 @@
+/* ===============================
+   Base page layout fix
+   =============================== */
+
+/* Make sure page takes full height */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+/* Reserve space for fixed footer */
+body {
+    min-height: 100vh;
+    padding-bottom: 120px; /* MUST be >= footer height */
+    background-color: #f8f9fa;
+}
+
+/* ===============================
+   Login card spacing
+   =============================== */
+
+.card {
+    margin-bottom: 2rem;
+}
+
+/* ===============================
+   Login Form Validation Styles
+   =============================== */
+
+.invalid-feedback {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+.is-invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+/* ===============================
+   FIX FOR BOOTSTRAP FIXED FOOTER
+   =============================== */
+
+/* If footer uses Bootstrap fixed-bottom */
+.fixed-bottom {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 1030;
+}
+
+/* Optional: prevent footer from covering content on small screens */
+@media (max-height: 700px) {
+    body {
+        padding-bottom: 150px;
+    }
+}

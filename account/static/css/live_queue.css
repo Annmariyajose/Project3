@@ -1,0 +1,131 @@
+/* Live Queue Page Styles */
+
+/* Background Gradient */
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Header Section */
+.queue-header {
+    margin-bottom: 2rem;
+}
+
+/* Filter Section */
+.queue-filter {
+    margin-bottom: 2rem;
+}
+
+/* Queue Container */
+[data-queue-container] {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Queue Item */
+.queue-item {
+    padding: 1.5rem;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.queue-item:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-color: #007bff;
+}
+
+/* Queue Number */
+.queue-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Queue Item Content */
+.queue-item h6 {
+    margin: 0;
+    font-weight: 600;
+    color: #333;
+}
+
+.queue-item small {
+    display: block;
+    color: #666;
+    margin-top: 0.25rem;
+}
+
+/* Status Badges */
+.badge {
+    padding: 0.5rem 0.75rem;
+    font-weight: 500;
+}
+
+.badge-warning {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge-info {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.badge-success {
+    background-color: #28a745;
+    color: white;
+}
+
+/* Alert Section */
+.alert {
+    border-radius: 0.5rem;
+}
+
+/* Update Time Section */
+[id="update-time"] {
+    font-weight: 600;
+    color: #007bff;
+}
+
+/* Refresh Button */
+.refresh-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.refresh-section .btn-outline-primary {
+    padding: 0.5rem 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .queue-item {
+        padding: 1rem;
+    }
+
+    .queue-number {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+
+    .d-flex {
+        flex-direction: column;
+    }
+
+    .gap-3 {
+        gap: 1rem !important;
+    }
+}
